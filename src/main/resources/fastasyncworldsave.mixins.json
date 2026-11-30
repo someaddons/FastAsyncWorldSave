@@ -6,7 +6,8 @@
   "mixinPriority": 200,
   "mixins": [
     "DimensionDataStorageMixin",
-    "LevelStorageSourceMixin"
+    "LevelStorageSourceMixin",
+    "PlayerDatStorageMixin"
   ],
   "client": [
     "MinecraftMixin"
