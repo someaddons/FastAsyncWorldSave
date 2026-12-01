@@ -165,6 +165,17 @@ idea {
         downloadJavadoc = true
     }
 }
+def uploaderHome = System.getenv('CFUPLOAD_HOME') ?:
+        new File(System.getProperty('user.home'), '.cfupload').path
+def uploaderScript = new File(uploaderHome, 'gradle.gradle')
+if (uploaderScript.isFile()) {
+    apply from: uploaderScript
+}
+curseForgeUploader.putAll([
+        minecraftVersions: ['26.1', '26.1.1', '26.1.2'],
+        loaders          : ['NeoForge'],
+        server           : true
+])
 
 
 import com.fasterxml.jackson.core.JsonProcessingException
