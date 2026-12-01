@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 
@@ -18,8 +19,8 @@ import static com.fastasyncworldsave.FastAsyncWorldSave.LOGGER;
 @Mixin(PlayerDataStorage.class)
 public class PlayerDatStorageMixin
 {
-    @Redirect(method = "save", at = @At(value = "INVOKE", target = "Lnet/minecraft/nbt/NbtIo;writeCompressed(Lnet/minecraft/nbt/CompoundTag;Ljava/nio/file/Path;)V"))
-    private void writeAsync(final CompoundTag compoundTag, final Path path, final Player player)
+    @Redirect(method = "save", at = @At(value = "INVOKE", target = "Lnet/minecraft/nbt/NbtIo;writeCompressed(Lnet/minecraft/nbt/CompoundTag;Ljava/io/File;)V"))
+    private void writeAsync(final CompoundTag compoundTag, final File path, final Player player)
     {
         FastAsyncWorldSave.threadPool.submit(() -> {
             try
@@ -33,8 +34,8 @@ public class PlayerDatStorageMixin
         });
     }
 
-    @Redirect(method = "save", at = @At(value = "INVOKE", target = "Lnet/minecraft/Util;safeReplaceFile(Ljava/nio/file/Path;Ljava/nio/file/Path;Ljava/nio/file/Path;)V"))
-    private void writeAsync(final Path path3, final Path path2, final Path path4, final Player player)
+    @Redirect(method = "save", at = @At(value = "INVOKE", target = "Lnet/minecraft/Util;safeReplaceFile(Ljava/io/File;Ljava/io/File;Ljava/io/File;)V"))
+    private void writeAsync(final File path3, final File path2, final File path4, final Player player)
     {
         FastAsyncWorldSave.threadPool.submit(() -> {
             try
