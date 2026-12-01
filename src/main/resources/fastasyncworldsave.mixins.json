@@ -9,6 +9,7 @@
     "LevelStorageSourceMixin"
   ],
   "client": [
+    "MinecraftMixin"
   ],
   "injectors": {
     "defaultRequire": 0
