@@ -10,7 +10,7 @@ buildscript {
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.141'
+    id 'net.neoforged.moddev' version '2.0.147'
     id 'idea'
 }
 
@@ -120,7 +120,7 @@ configurations {
 }
 
 dependencies {
-    implementation "curse.maven:cupboard-326652:8275394"
+    implementation "curse.maven:cupboard-326652:10204213"
 }
 
 
@@ -164,6 +164,17 @@ idea {
         downloadJavadoc = true
     }
 }
+def uploaderHome = System.getenv('CFUPLOAD_HOME') ?:
+        new File(System.getProperty('user.home'), '.cfupload').path
+def uploaderScript = new File(uploaderHome, 'gradle.gradle')
+if (uploaderScript.isFile()) {
+    apply from: uploaderScript
+}
+curseForgeUploader.putAll([
+        minecraftVersions: ['26.2', '26.3', '26.4'],
+        loaders          : ['NeoForge'],
+        server           : true
+])
 
 
 import com.fasterxml.jackson.core.JsonProcessingException
